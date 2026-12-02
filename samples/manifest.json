@@ -1,0 +1,59 @@
+{
+  "selection": "First two cases in the prespecified external cohort order; no outcome-based selection",
+  "collection": "Colorectal-Liver-Metastases (TCIA / IDC)",
+  "doi": "https://doi.org/10.7937/QXK2-QG03",
+  "license": "CC BY 4.0",
+  "prediction_origin": "Frozen V2 Kaggle external evaluation; precomputed",
+  "examples": [
+    {
+      "id": "CRLM-CT-1123",
+      "files": {
+        "ct": {
+          "path": "samples/CRLM-CT-1123/ct.nii.gz",
+          "sha256": "867bca6b3b27cc00a9adb869a06a6d1e36aeb7233e38672c857a9b5a7e1a66d3"
+        },
+        "prediction": {
+          "path": "samples/CRLM-CT-1123/prediction.nii.gz",
+          "sha256": "456e9e54a82a1a5429ce30ef88223815ba61194077f75b977521e1d36b252f72"
+        },
+        "reference": {
+          "path": "samples/CRLM-CT-1123/reference.nii.gz",
+          "sha256": "e6ca7dace602b5eea765652ea6e75582a1a80b288ff5b89b33522f10ef75d8a9"
+        },
+        "measurements": {
+          "path": "samples/CRLM-CT-1123/measurements.json",
+          "sha256": "eaccbfa1a315657b056d2a5f9d66a9f9d2b3ec12651e00d18cbfc2453875f646"
+        },
+        "metrics": {
+          "path": "samples/CRLM-CT-1123/metrics.json",
+          "sha256": "5bfda55006fdbe8aaf6102d986372cb091bd7120b491890865cbae781f4d5feb"
+        }
+      }
+    },
+    {
+      "id": "CRLM-CT-1096",
+      "files": {
+        "ct": {
+          "path": "samples/CRLM-CT-1096/ct.nii.gz",
+          "sha256": "b63ae067bde0893e1cae2abff76c59c5217619e6701065aaefc9817f19a30876"
+        },
+        "prediction": {
+          "path": "samples/CRLM-CT-1096/prediction.nii.gz",
+          "sha256": "6dcb84c3e59e33e097d52c943d425feb3ac1d8e8e2f29c93b458c00fc634c04e"
+        },
+        "reference": {
+          "path": "samples/CRLM-CT-1096/reference.nii.gz",
+          "sha256": "bf060967a52715534d849b954c594c892d2a30de01abc941585d47c8890b8554"
+        },
+        "measurements": {
+          "path": "samples/CRLM-CT-1096/measurements.json",
+          "sha256": "47be19265fcd070a0e9d1770e778f212272dd9ec7a0c7b19caccf77a7673d08a"
+        },
+        "metrics": {
+          "path": "samples/CRLM-CT-1096/metrics.json",
+          "sha256": "515e3f8ccef2d34e0916cabccd8c97fbb1fe84fa1a76e398c80f566a83212355"
+        }
+      }
+    }
+  ]
+}

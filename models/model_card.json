@@ -1,0 +1,119 @@
+{
+  "name": "Liver Tumor Lab - evaluated V2",
+  "pipeline": "2.5D ResNet34 attention U-Net with predicted-liver ROI refinement",
+  "labels": {
+    "0": "background",
+    "1": "liver parenchyma",
+    "2": "tumor"
+  },
+  "input": "Single-phase orthogonal CT, NIfTI spatial units mm",
+  "training": {
+    "dataset": "MSD Task03 Liver / LiTS",
+    "train": 90,
+    "validation": 20,
+    "original_test": 21,
+    "selected_v2_epoch": 32,
+    "selected_v2_step": 8000
+  },
+  "files": {
+    "best.pt": {
+      "path": "models/best.pt",
+      "sha256": "26acb806ebaf484591682fea0c5521f25b32cbce36ca99924a5e7a353683eb1a"
+    },
+    "stage1.pt": {
+      "path": "models/stage1.pt",
+      "sha256": "3f61878217adc3c03d16e8bdfcb29daca48649eba98afa4b12afd0f7971f7719"
+    },
+    "inference_config.json": {
+      "path": "models/inference_config.json",
+      "sha256": "74ac7048e48d5b0bc2d2f83bd9c0fd7dfe92414be799b0484ab8e475b1a0197d"
+    }
+  },
+  "frozen_inference": {
+    "checkpoint_sha256": "26acb806ebaf484591682fea0c5521f25b32cbce36ca99924a5e7a353683eb1a",
+    "coarse_sha256": "3f61878217adc3c03d16e8bdfcb29daca48649eba98afa4b12afd0f7971f7719",
+    "calibration_identity": "d90b6e6645d1cdaee7e29e49686ffd1dbe4607f1f59dac3a7278dd784e84e88a",
+    "tumor_threshold": 0.5,
+    "component_seed_threshold": 0.9,
+    "tta": false,
+    "min_tumor_mm3": 0
+  },
+  "model_directory": "runs/calibration_run_V2/liver_roi_v2_fp/model",
+  "external_evaluation": {
+    "protocol_identity": "ebdbe70e029fae2c260b737a1fa480fd2e67a6b02b16ac358d72a7008b1cdbe0",
+    "source_sha256": "2aa809043dade055e2504471f8962b5fd86071c1cd3c82400b947d78f50ec538",
+    "cohort": "TCIA CRLM deterministic 30-patient sample",
+    "selected": 30,
+    "evaluated": 30,
+    "exclusions": [],
+    "candidate_summary": {
+      "n_cases": 30,
+      "n_tumor_positive": 30,
+      "liver_positive_case_dice": {
+        "n": 30,
+        "mean": 0.9421784384412397,
+        "median": 0.9486645168299735,
+        "bootstrap95": [
+          0.932512535265846,
+          0.9499705161695035
+        ]
+      },
+      "liver_global": {
+        "dice": 0.9517386183126215,
+        "precision": 0.9162391307404828,
+        "recall": 0.9900998224605033
+      },
+      "tumor_positive_case_dice": {
+        "n": 30,
+        "mean": 0.6386239686568701,
+        "median": 0.7639719356827541,
+        "bootstrap95": [
+          0.5483568389373938,
+          0.7281214726522254
+        ]
+      },
+      "tumor_global": {
+        "dice": 0.838006682179259,
+        "precision": 0.8170538887225893,
+        "recall": 0.8600623997651593
+      },
+      "lesion_sensitivity": 0.7948717948717948,
+      "lesion_precision": 0.43661971830985913,
+      "lesion_f1": 0.5636363636363636,
+      "false_positive_lesions_per_patient": 2.6666666666666665,
+      "size_strata": {
+        "lt10mm": {
+          "total": 21,
+          "detected": 13,
+          "sensitivity": 0.6190476190476191
+        },
+        "10to30mm": {
+          "total": 41,
+          "detected": 33,
+          "sensitivity": 0.8048780487804879
+        },
+        "gt30mm": {
+          "total": 16,
+          "detected": 16,
+          "sensitivity": 1.0
+        }
+      },
+      "conventions": {
+        "lesion_connectivity": 26,
+        "matching": "one-to-one IoU >= 0.1",
+        "size": "max axis-aligned bbox extent in mm",
+        "negative_tumor_cases": "excluded from primary tumor Dice, included in FP counts",
+        "surface": "max(directed 95th percentiles); pooled voxel surface ASSD; undefined for empty masks"
+      }
+    },
+    "point_targets": {
+      "liver_dice_at_least_095": false,
+      "tumor_dice_at_least_070": false,
+      "small_recall_at_least_060": true,
+      "fp_per_patient_at_most_4": true
+    },
+    "primary_tumor_dice_target_met": false,
+    "prediction_reference_rescoring_verified": true
+  },
+  "status": "Externally evaluated research candidate; mean-patient tumor Dice target not met"
+}

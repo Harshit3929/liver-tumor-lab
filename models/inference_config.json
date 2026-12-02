@@ -1,0 +1,9 @@
+{
+  "checkpoint_sha256": "26acb806ebaf484591682fea0c5521f25b32cbce36ca99924a5e7a353683eb1a",
+  "tumor_threshold": 0.5,
+  "component_seed_threshold": 0.9,
+  "tta": false,
+  "min_tumor_mm3": 0,
+  "calibration_identity": "d90b6e6645d1cdaee7e29e49686ffd1dbe4607f1f59dac3a7278dd784e84e88a",
+  "status": "validation_candidate_selected; development result, independent performance unmeasured"
+}

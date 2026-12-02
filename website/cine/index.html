@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a21">
+  <meta name="description" content="Play axial, coronal, and sagittal CT slices together in Liver Tumor Lab.">
+  <title>CT Cine Viewer | Liver Tumor Lab</title>
+  <link rel="stylesheet" href="/cine/player.css">
+  <script src="/cine/playback.js" defer></script>
+  <script src="/cine/volume.js" defer></script>
+  <script src="/cine/player.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="/">Liver Tumor Lab</a>
+    <a class="workspace-link" href="/#workspace">Scan workspace</a>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">CT cine viewer</h1>
+        <p>Play the three scan planes together.</p>
+      </div>
+      <div class="scan-options">
+        <label for="scan-select">Scan</label>
+        <select id="scan-select" disabled><option>Loading scans…</option></select>
+        <label for="overlay-select">Overlay</label>
+        <select id="overlay-select" disabled>
+          <option value="prediction">Prediction</option>
+          <option value="reference">Expert reference</option>
+          <option value="ct">CT only</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="player" aria-label="Three-plane CT playback">
+      <div class="player-bar">
+        <div class="playback-controls">
+          <button id="toggle-play" type="button" disabled>Play</button>
+          <span id="player-status" role="status">Connecting to the local dashboard…</span>
+        </div>
+        <span id="scan-origin"></span>
+      </div>
+      <p class="error" id="player-error" role="alert" hidden></p>
+      <div class="planes" id="planes">
+        <figure>
+          <figcaption><strong>Axial</strong><span id="axial-index"></span></figcaption>
+          <div class="frame"><canvas id="axial-frame" role="img" aria-label="Axial CT slice"></canvas></div>
+        </figure>
+        <figure>
+          <figcaption><strong>Coronal</strong><span id="coronal-index"></span></figcaption>
+          <div class="frame"><canvas id="coronal-frame" role="img" aria-label="Coronal CT slice"></canvas></div>
+        </figure>
+        <figure>
+          <figcaption><strong>Sagittal</strong><span id="sagittal-index"></span></figcaption>
+          <div class="frame"><canvas id="sagittal-frame" role="img" aria-label="Sagittal CT slice"></canvas></div>
+        </figure>
+      </div>
+      <div class="player-footer">
+        <div id="overlay-legend" class="legend" hidden>
+          <span><i class="liver"></i>Liver parenchyma</span>
+          <span><i class="tumor"></i>Tumor</span>
+        </div>
+        <span>Research viewer&nbsp;·&nbsp; CT data stays on this device</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

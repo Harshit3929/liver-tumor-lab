@@ -1,0 +1,63 @@
+{
+  "id": "CRLM-CT-1096",
+  "liver": {
+    "dice": 0.9596657328823059,
+    "iou": 0.9224590241952858,
+    "precision": 0.9409158219843419,
+    "recall": 0.979178107789089,
+    "pred_voxels": 1915809,
+    "true_voxels": 1840947,
+    "true_positive_voxels": 1802615,
+    "absolute_relative_volume_error": 0.040664940381227706
+  },
+  "tumor": {
+    "dice": 0.7609886044102412,
+    "iou": 0.6141901576684186,
+    "precision": 0.8440577806959948,
+    "recall": 0.692805173807599,
+    "pred_voxels": 6092,
+    "true_voxels": 7422,
+    "true_positive_voxels": 5142,
+    "absolute_relative_volume_error": 0.17919698194556724
+  },
+  "lesions": {
+    "true_lesions": 2,
+    "pred_lesions": 6,
+    "matched": 2,
+    "false_positives": 4,
+    "false_negatives": 0,
+    "sensitivity": 1.0,
+    "precision": 0.3333333333333333,
+    "f1": 0.5,
+    "size_strata": {
+      "lt10mm": {
+        "total": 1,
+        "detected": 1
+      },
+      "10to30mm": {
+        "total": 1,
+        "detected": 1
+      },
+      "gt30mm": {
+        "total": 0,
+        "detected": 0
+      }
+    },
+    "reference_instances": [
+      {
+        "reference_component": 1,
+        "diameter_mm": 7.5,
+        "size_stratum": "lt10mm",
+        "detected": true
+      },
+      {
+        "reference_component": 2,
+        "diameter_mm": 25.136709451675415,
+        "size_stratum": "10to30mm",
+        "detected": true
+      }
+    ]
+  },
+  "protocol_identity": "ebdbe70e029fae2c260b737a1fa480fd2e67a6b02b16ac358d72a7008b1cdbe0",
+  "prediction_sha256": "6dcb84c3e59e33e097d52c943d425feb3ac1d8e8e2f29c93b458c00fc634c04e"
+}

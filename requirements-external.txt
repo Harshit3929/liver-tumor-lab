@@ -1,0 +1,9 @@
+# Preserve Kaggle's matched torch/torchvision pair.
+-r requirements-kaggle.txt
+matplotlib>=3.7,<4
+pydicom>=3.0,<4
+highdicom==0.29.0
+idc-index==0.13.5
+pylibjpeg>=2,<3
+pylibjpeg-libjpeg>=2,<3
+pylibjpeg-openjpeg>=2,<3

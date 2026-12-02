@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112c36">
+  <meta name="description" content="Local CT liver and tumor segmentation, physical measurements and transparent research evaluation.">
+  <title>Liver Tumor Lab | Research workspace</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/cine/playback.js" defer></script>
+  <script src="/cine/volume.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="symbol-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m8 0h4a1 1 0 0 0 1-1v-4M6 12h12M12 6v12"/><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v17h17M8 16V9m5 7V5m5 11v-5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5-9-5Zm0 5 9 5 9-5M3 18l9 5 9-5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5C9 2 4 3 2 4v15c4-2 8-1 10 1 2-2 6-3 10-1V4c-2-1-7-2-10 1Zm0 0v15"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 9 4v6c0 5-5 8-9 10-4-2-9-5-9-10V6l9-4Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8V4Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol>
+  </svg>
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="Liver Tumor Lab home">
+      <span class="brand-mark"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M7 17C7 9 19 8 25 12c4 2 10-1 11 5 2 7-10 8-15 11-7 5-14 2-14-5Z"/><path d="M24 12c0 7-3 11-3 16"/></svg></span>
+      <span>LIVER TUMOR<span class="brand-small">LAB / RESEARCH</span></span>
+    </a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="navigation" role="tablist" aria-label="Project tabs" aria-orientation="vertical">
+      <a href="#overview" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true"><svg><use href="#i-grid"/></svg>Overview</a>
+      <a href="#workspace" role="tab" id="tab-workspace" aria-controls="panel-workspace" aria-selected="false"><svg><use href="#i-scan"/></svg>Scan workspace</a>
+      <a href="#measurements" role="tab" id="tab-measurements" aria-controls="panel-measurements" aria-selected="false"><svg><use href="#i-layers"/></svg>Measurements</a>
+      <a href="#evaluation" role="tab" id="tab-evaluation" aria-controls="panel-evaluation" aria-selected="false"><svg><use href="#i-chart"/></svg>Evaluation</a>
+      <a href="#downloads" role="tab" id="tab-downloads" aria-controls="panel-downloads" aria-selected="false"><svg><use href="#i-download"/></svg>Downloads</a>
+      <a href="#guide" role="tab" id="tab-guide" aria-controls="panel-guide" aria-selected="false"><svg><use href="#i-book"/></svg>Project guide</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="local-card"><svg><use href="#i-shield"/></svg><div><strong>Runs on your laptop</strong><p>Your CT stays local.</p></div></div>
+      <p class="sidebar-note">Research prototype<br>Expert interpretation required</p>
+    </div>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar">
+      <div><span class="breadcrumb">Liver Tumor Lab</span><span class="slash">/</span><strong id="page-label">Overview</strong></div>
+      <div class="server-badge" id="server-state"><span class="status-dot"></span>Connecting</div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div id="global-error" class="notice error" role="alert" hidden></div>
+      <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow">CT SEGMENTATION / EVALUATED V2</div>
+            <h1>From scan<br>to segmentation.</h1>
+            <p class="lead">Explore the liver in three planes, measure predicted tumor volume, and see the evidence behind every result.</p>
+            <div class="button-row"><a class="button primary" href="#workspace"><svg><use href="#i-scan"/></svg>Open scan workspace</a><a class="button secondary" href="#guide">Read project guide</a></div>
+            <div class="hero-meta"><svg><use href="#i-shield"/></svg>Local inference <span>·</span> Real CT examples <span>·</span> Exportable results</div>
+          </div>
+          <div class="hero-scan">
+            <div class="scan-heading"><span>REAL CT / MODEL OVERLAY</span><span id="hero-case-label">Loading example</span></div>
+            <img id="hero-image" alt="Axial CT with model-predicted liver and tumor overlay" hidden>
+            <div class="scan-placeholder" id="hero-placeholder"><span class="spinner"></span>Loading the included CT…</div>
+            <div class="scan-footer"><span><i class="swatch liver"></i>Liver</span><span><i class="swatch tumor"></i>Tumor</span><span class="saved-tag">Precomputed prediction</span></div>
+          </div>
+        </div>
+        <div class="section-title"><div><div class="eyebrow">MEASURED, NOT ASSUMED</div><h2>Independent external evaluation</h2></div><a class="text-link" href="#evaluation">Explore the results</a></div>
+        <p class="muted">30 prespecified TCIA CRLM patients. The same frozen settings were used for every patient.</p>
+        <div class="metric-grid external-metrics">
+          <article class="metric-card"><span>Mean liver Dice</span><strong>94.22<span>%</span></strong><small>Patient-level overlap</small></article>
+          <article class="metric-card"><span>Mean tumor Dice</span><strong>63.86<span>%</span></strong><small>Primary external tumor score</small></article>
+          <article class="metric-card"><span>Small lesions detected</span><strong>13<span> / 21</span></strong><small>Reference extent below 10 mm</small></article>
+          <article class="metric-card"><span>False positives / patient</span><strong>2.67</strong><small>Unmatched predicted components</small></article>
+        </div>
+        <div class="notice"><svg><use href="#i-info"/></svg><p>V2 improved mean external tumor Dice by <strong>8.13 percentage points</strong> over V1. These are cohort results, not a score for the displayed scan.</p></div>
+        <div class="section-title"><h2>One continuous research workflow</h2></div>
+        <div class="pipeline">
+          <article><svg><use href="#i-upload"/></svg><h3>Load a CT</h3><p>Use a real example or an orthogonal NIfTI scan.</p></article>
+          <article><svg><use href="#i-scan"/></svg><h3>Locate & refine</h3><p>A liver locator guides the 2.5D ROI model.</p></article>
+          <article><svg><use href="#i-layers"/></svg><h3>Inspect & measure</h3><p>Review masks and physical component volumes.</p></article>
+          <article><svg><use href="#i-download"/></svg><h3>Export the evidence</h3><p>Save masks, measurements and illustrated reports.</p></article>
+        </div>
+      </section>
+
+      <section id="panel-workspace" role="tabpanel" aria-labelledby="tab-workspace" hidden>
+        <div class="section-title page-heading"><div><div class="eyebrow">SCAN WORKSPACE</div><h1>Inspect the whole picture.</h1><p class="muted">Three planes. Original geometry. A traceable prediction.</p></div><button class="button secondary" id="focus-tumor"><svg><use href="#i-scan"/></svg>Focus tumor</button></div>
+        <div class="control-card">
+          <div class="source-controls"><label for="example-select">Included public CT<select id="example-select"><option>Loading examples…</option></select></label><button class="button secondary" id="load-example">Load example</button><button class="button quiet" id="toggle-upload" aria-expanded="false" aria-controls="upload-form"><svg><use href="#i-upload"/></svg>Upload CT</button><div class="compute-controls"><label for="compute">Compute<select id="compute"><option value="auto">Auto</option><option value="cpu">CPU</option><option value="cuda">CUDA</option></select></label><button class="button primary" id="run-model"><svg><use href="#i-play"/></svg>Run segmentation</button></div></div>
+          <form id="upload-form" hidden>
+            <div class="upload-fields"><label>CT volume (.nii / .nii.gz)<input id="ct-file" type="file" accept=".nii,.gz" required></label><label>Segmentation, optional<input id="seg-file" type="file" accept=".nii,.gz"></label><button class="button primary" type="submit">Load uploaded CT</button></div>
+            <p class="small muted">Maximum 512 MB per file. Orthogonal 3D CT with mm units. Imported labels: 0 background, 1 liver, 2 tumor. Files stay on this laptop.</p>
+          </form>
+          <div id="case-status" class="case-status" role="status" aria-live="polite" tabindex="-1">Loading the first real CT example…</div>
+          <div id="job-status" class="notice" role="status" aria-live="polite" hidden></div>
+        </div>
+        <div class="view-toolbar">
+          <label for="overlay-source">Overlay<select id="overlay-source"><option value="prediction">Prediction</option><option value="reference">Expert reference</option><option value="ct">CT only</option></select></label>
+          <label for="level">CT level <output id="level-output">80 HU</output><input id="level" type="range" min="-100" max="200" value="80"></label>
+          <label for="window">Window width <output id="window-output">300 HU</output><input id="window" type="range" min="100" max="600" value="300"></label>
+          <label for="opacity">Opacity <output id="opacity-output">35%</output><input id="opacity" type="range" min="0" max="80" value="35"></label>
+        </div>
+        <p id="overlay-note" class="small muted">Viewing the prediction. Measurements and exports always describe that prediction.</p>
+        <div class="cine-controls">
+          <button class="button primary" type="button" id="play-cine" aria-controls="viewer-grid" disabled>Play cine</button>
+          <span class="small muted" id="cine-status" role="status" hidden></span>
+          <button class="button secondary" type="button" id="show-slice-sliders" aria-controls="viewer-grid" hidden>Show slice sliders</button>
+        </div>
+        <div class="viewer-grid" id="viewer-grid"></div>
+        <div class="view-legend"><span><i class="swatch liver"></i>Liver parenchyma</span><span><i class="swatch tumor"></i>Tumor</span><a class="text-link" id="open-cine" href="/cine/">Open standalone cine viewer</a><span>Canonical RAS · Patient left is image left in axial/coronal views</span></div>
+        <div class="section-title"><h2>Current segmentation</h2><a class="text-link" href="#measurements">Open measurements</a></div>
+        <div class="metric-grid patient-metrics"></div>
+        <details class="details-card"><summary>Prediction provenance & scan geometry</summary><div id="provenance"></div></details>
+      </section>
+
+      <section id="panel-measurements" role="tabpanel" aria-labelledby="tab-measurements" hidden>
+        <div class="page-heading"><div class="eyebrow">PHYSICAL MEASUREMENTS</div><h1>Read the mask in milliliters.</h1><p class="muted">Volumes and components for <strong class="active-case">the active scan</strong>. These values describe the prediction.</p></div>
+        <div class="metric-grid patient-metrics"></div>
+        <div class="measure-layout">
+          <article class="card"><div class="section-title"><h2>Predicted components</h2><span class="tag">26-connected</span></div><div class="table-wrap"><table><thead><tr><th scope="col">Component</th><th scope="col">Volume</th><th scope="col">Max. box extent</th><th scope="col">Inspect</th></tr></thead><tbody id="lesion-rows"></tbody></table></div><p class="small muted">Bounding-box extent is a software size measure, not a clinical RECIST diameter. Touching lesions can merge into one component.</p></article>
+          <article class="card observations"><div class="eyebrow">WHAT THIS MASK SHOWS</div><h2>Descriptive observations</h2><div id="observations"></div><div class="notice compact">These observations do not establish diagnosis, severity, stage or treatment.</div></article>
+        </div>
+        <div class="section-title"><h2>What each measurement means</h2><a href="#downloads" class="text-link">Export measurements</a></div>
+        <div class="definition-grid" id="measurement-definitions"></div>
+      </section>
+
+      <section id="panel-evaluation" role="tabpanel" aria-labelledby="tab-evaluation" hidden>
+        <div class="page-heading"><div class="eyebrow">TRANSPARENT EVALUATION</div><h1>Look beyond a single score.</h1><p class="muted">Frozen V1 and V2, compared on the same 30 external patients.</p></div>
+        <div class="evaluation-banner"><div><span>PRIMARY EXTERNAL TUMOR DICE</span><strong>63.86<small>%</small></strong></div><div><strong>+8.13 percentage points vs V1</strong><p>Patient-bootstrap 95% interval: 54.84%–72.81%.</p><p>Paired improvement interval: +3.72 to +13.21 points.</p></div><span class="tag">Final external evaluation</span></div>
+        <article class="card"><div class="section-title"><h2>Same-cohort comparison</h2><span class="tag">30 patients · 78 lesions</span></div><div class="table-wrap"><table><thead><tr><th scope="col">Measure</th><th scope="col">Frozen V1</th><th scope="col">Frozen V2</th></tr></thead><tbody id="evaluation-rows"></tbody></table></div></article>
+        <article class="card chart-card"><img src="/assets/external_results.png" alt="Frozen external comparison: liver and tumor Dice, lesion detection by size and false positives per patient" loading="lazy"></article>
+        <div class="section-title"><h2>Different cohorts answer different questions.</h2></div>
+        <div class="cohort-grid"><article class="card"><span class="tag">Development / 20 patients</span><h3>75.13% tumor Dice</h3><p>Repeatedly used validation data selected V2 and its confidence settings. This is not independent accuracy.</p></article><article class="card"><span class="tag">Original internal test / V1</span><h3>48.44% tumor Dice</h3><p>21 patients, 19 tumor-positive. This disappointing result is retained. The cohort is now exposed and was excluded from V2 development.</p></article><article class="card"><span class="tag">External / frozen V2</span><h3>63.86% tumor Dice</h3><p>A metadata-first sample from a separate institutional source. All 30 selected patients were included without retuning.</p></article></div>
+        <div class="two-col"><article class="card"><h2>Known failure modes</h2><ul class="spaced-list"><li>8 of 21 small external lesions remained missed.</li><li>CRLM-CT-1010 had zero tumor Dice; CRLM-CT-1065 scored below 0.1.</li><li>80 false-positive components remained; lesion precision was 43.66%.</li><li>All external patients had tumors. Healthy-negative specificity is unmeasured.</li></ul></article><article class="card"><h2>Keep the statistic attached to its definition.</h2><p>Mean patient tumor Dice: <strong>63.86%</strong>.</p><p>Median patient tumor Dice: <strong>76.40%</strong>.</p><p>Pooled voxel tumor Dice: <strong>83.80%</strong>.</p><p class="small muted">The last two are secondary statistics. They do not replace the primary mean or erase failed patients.</p></article></div>
+        <details class="details-card"><summary>Model, training & frozen settings</summary><div id="model-details"></div></details>
+      </section>
+
+      <section id="panel-downloads" role="tabpanel" aria-labelledby="tab-downloads" hidden>
+        <div class="page-heading"><div class="eyebrow">EXPORT & DOCUMENT</div><h1>Take the result with you.</h1><p class="muted">Scan exports use the active prediction for <strong class="active-case">the active scan</strong>.</p></div>
+        <div class="download-grid" id="scan-downloads"></div>
+        <div class="notice"><svg><use href="#i-info"/></svg><p>The scan PDF uses the predicted mask and its measurements, even while the viewer shows the expert reference. Exported files are research artifacts.</p></div>
+        <div class="section-title"><h2>Project documentation</h2></div>
+        <div class="download-grid"><article class="card document-card"><span class="file-type">PDF / FULL EXPLANATION</span><h2>The complete project guide</h2><p>Every tab, control, measurement and interpretation, plus the method, datasets and limitations.</p><a class="button primary" href="/api/documents/guide" download>Download explanation PDF</a></article><article class="card document-card"><span class="file-type">PDF / RESEARCH REPORT</span><h2>Method & measured evidence</h2><p>The experiment design, training runs, frozen external results, failure analysis and reproducibility.</p><a class="button secondary" href="/api/documents/report" download>Download research report</a></article></div>
+      </section>
+
+      <section id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+        <div class="section-title page-heading"><div><div class="eyebrow">UNDERSTAND THE PROJECT</div><h1>A guide to every result.</h1><p class="muted">What the website shows, what the numbers mean, and where the evidence ends.</p></div><a class="button secondary" href="/api/documents/guide" download><svg><use href="#i-download"/></svg>Explanation PDF</a></div>
+        <div class="two-col"><article class="card"><h2>Your first walkthrough</h2><ol class="spaced-list" id="quick-start"></ol></article><article class="card tinted"><svg class="feature-icon"><use href="#i-shield"/></svg><h2>Local by design</h2><p id="privacy-copy"></p><p class="small">Included public cases: TCIA Colorectal-Liver-Metastases, CC BY 4.0. Dataset DOI: <a href="https://doi.org/10.7937/QXK2-QG03" target="_blank" rel="noreferrer">10.7937/QXK2-QG03</a>.</p></article></div>
+        <div class="section-title"><h2>What each tab does</h2></div><div id="tab-descriptions"></div>
+        <div class="section-title"><h2>Metric glossary</h2><label class="search-label" for="glossary-search">Find a term<input type="search" id="glossary-search" placeholder="Try Dice, burden or sensitivity"></label></div><div id="glossary"></div>
+        <div class="section-title"><h2>The implemented method</h2></div><article class="card"><p>Five neighboring CT slices enter a ResNet34 attention U-Net. The V1 model first locates the liver; the V2 model refines a 448-pixel predicted-liver ROI. Tumor voxels use threshold 0.50, with whole-component peak confidence at least 0.90. No small-component size deletion or test-time averaging is applied.</p><p>MSD Task03 Liver / LiTS supplies one pool of 131 labeled patients: 90 train, 20 validation, 21 original internal test. The final frozen model was evaluated separately on 30 TCIA CRLM patients. This is a 2.5D adaptation of the supplied paper, rather than a complete reproduction of its proposed 3D cascade.</p><p id="limitations-copy" class="muted"></p></article>
+        <div class="section-title"><h2>When something needs attention</h2></div><div id="troubleshooting"></div>
+      </section>
+      <footer class="page-footer"><span>Liver Tumor Lab / Evaluated V2</span><span>Research use · Local CT processing · No clinical decision support</span></footer>
+    </main>
+  </div>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

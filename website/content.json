@@ -1,0 +1,82 @@
+{
+  "title": "Liver Tumor Lab",
+  "subtitle": "A local research workspace for CT segmentation",
+  "tabs": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "purpose": "Understand what the project does and see the primary external evaluation before using a scan.",
+      "shows": ["External liver and tumor Dice", "Small-lesion detection and false positives", "The real CT currently loaded", "A four-stage view of the model pipeline"],
+      "use": ["Read the cohort note: these scores summarize 30 external patients, not the currently displayed patient.", "Choose Open scan workspace to inspect a scan.", "Use Read project guide for the complete workflow."],
+      "meaning": "The headline results describe measured model quality. They are not the probability that an individual lesion is cancerous or a confidence score for the current patient."
+    },
+    {
+      "id": "workspace",
+      "title": "Scan workspace",
+      "purpose": "Load a real CT, inspect the model and reference masks, and perform fresh inference.",
+      "shows": ["Public example selector and private local CT upload", "Prediction origin: saved Kaggle, fresh local inference, or uploaded segmentation", "Axial, coronal and sagittal views with independent slice sliders", "Window level, window width and overlay opacity", "Focus tumor control and a compute selector", "Inference status and elapsed time"],
+      "use": ["Select one of the two prespecified public examples and choose Load example, or upload a .nii/.nii.gz CT and choose Load uploaded CT.", "For an uploaded scan, choose Run segmentation to produce a new mask. Included examples already have saved predictions.", "Switch Overlay to Prediction, Expert reference or CT only. A reference is available only for included examples.", "Move each slice slider. Focus tumor centers the views on the largest predicted component; it does not identify a reference lesion or guarantee correctness.", "Adjust CT level and window width to change brightness/contrast, and opacity to change overlay transparency.", "For a new computation choose Auto, CPU or CUDA and Run segmentation. Wait for a completed or failed status; the page remains usable."],
+      "meaning": "Teal marks predicted liver parenchyma; amber marks predicted tumor. An expert-reference overlay shows annotation rather than the model output. CT-only mode hides labels. Display controls do not change inference or measurements."
+    },
+    {
+      "id": "measurements",
+      "title": "Measurements",
+      "purpose": "Read physical volumes and individual connected-component measurements for the current prediction.",
+      "shows": ["Whole-liver volume, tumor volume, component count and tumor burden", "A table of component volumes and maximum bounding-box extents", "Descriptive observations generated from the segmentation", "A Focus action for each predicted component"],
+      "use": ["Confirm the scan name and prediction origin before reading values.", "Select Focus in a component row to open that component in the scan workspace.", "Read the definitions below the table when presenting a measurement.", "Use Downloads to export the same prediction's measurements."],
+      "meaning": "These values describe the supplied or predicted label mask. A component is a connected region, not a confirmed separate tumor. Touching lesions can merge, and false detections can add components. Descriptive observations are not diagnosis, severity grading, staging or treatment recommendations."
+    },
+    {
+      "id": "evaluation",
+      "title": "Evaluation",
+      "purpose": "Compare V1 and V2 on the frozen external cohort and understand development versus independent evaluation.",
+      "shows": ["Paired V1/V2 external Dice, detection, precision, F1 and false positives", "External score chart and bootstrap intervals", "Separate development, original internal-test and external cohort records", "Known failures and the frozen model configuration"],
+      "use": ["Use the external comparison to compare models on the same patients.", "Keep validation and original-test rows separate when presenting results.", "Read the failure notes and confidence interval with the mean score.", "Use the model fingerprint and configuration when verifying reproducibility."],
+      "meaning": "V2 improves mean external tumor Dice by 8.13 percentage points. The higher 75.13% validation score is not independent accuracy. The 83.80% pooled tumor Dice is a secondary statistic and is not interchangeable with the 63.86% mean patient result."
+    },
+    {
+      "id": "downloads",
+      "title": "Downloads",
+      "purpose": "Save the current segmentation, measurements and project documentation.",
+      "shows": ["Segmentation NIfTI", "Measurements JSON", "Lesion volumes CSV", "One-page scan analysis PDF", "Complete project explanation PDF", "Research project report"],
+      "use": ["Load a saved prediction or run inference before exporting scan-specific files.", "Use NIfTI to inspect the original-grid mask in an imaging tool.", "Use JSON for measurements plus model/source metadata, and CSV for a compact component table.", "Use the scan PDF for an illustrated summary. Its images and values always describe the prediction, even if the viewer currently shows the reference.", "Use the project explanation PDF for the full tab/control/metric guide."],
+      "meaning": "Exports preserve the active prediction's identity and physical measurements. An exported mask or PDF is a research artifact; it does not certify clinical correctness."
+    },
+    {
+      "id": "guide",
+      "title": "Project guide",
+      "purpose": "Learn the full workflow, model method, dataset design, terms and limitations.",
+      "shows": ["A quick-start sequence", "Descriptions of all six tabs", "Metric definitions and interpretation", "Training and inference pipeline", "Troubleshooting, data privacy and scope"],
+      "use": ["Start with the quick-start sequence, then read the tab explanations.", "Search the metric glossary for unfamiliar terms.", "Download the full explanation PDF for an offline presentation or project review."],
+      "meaning": "The guide explains the implemented 2.5D system. It does not claim a complete reproduction of the reference paper's proposed 3D method."
+    }
+  ],
+  "metrics": [
+    {"name": "Whole-liver volume", "unit": "mL", "definition": "Volume occupied by label 1 or label 2; includes tumor.", "formula": "Count(mask > 0) × absolute affine determinant / 1000", "interpretation": "A physical size measurement of the segmented liver. Segmentation errors change the value; it is not a liver-function test."},
+    {"name": "Tumor volume", "unit": "mL", "definition": "Total volume occupied by label 2.", "formula": "Count(mask = 2) × absolute affine determinant / 1000", "interpretation": "Sum of the predicted tumor regions. Missed lesions underestimate it; false positives can overestimate it."},
+    {"name": "Component count", "unit": "regions", "definition": "Number of 26-connected regions labeled tumor.", "formula": "Connected components of label 2 using face, edge and corner connections", "interpretation": "A software count. Touching tumors can merge and false-positive regions can increase it. It is not a confirmed tumor count."},
+    {"name": "Tumor burden", "unit": "%", "definition": "Predicted tumor volume as a percentage of predicted whole-liver volume.", "formula": "100 × tumor volume / whole-liver volume", "interpretation": "For example, 10 mL tumor in 1000 mL whole liver gives 1%. This is not a stage, prognosis or treatment recommendation."},
+    {"name": "Maximum bounding-box extent", "unit": "mm", "definition": "Largest physical dimension of the component's axis-aligned bounding box.", "formula": "Maximum of x-, y- and z-bounding-box extent in millimeters", "interpretation": "Used for the project's size strata. This is not a radiologist's RECIST diameter; orientation and voxel spacing affect it."},
+    {"name": "Dice score", "unit": "% overlap", "definition": "Overlap between predicted and expert-reference foreground.", "formula": "2 × overlapping voxels / (predicted voxels + reference voxels)", "interpretation": "100% means identical regions; 0% means no overlap when a reference region exists. Dice is not classification accuracy or a malignancy probability."},
+    {"name": "Mean patient tumor Dice", "unit": "% overlap", "definition": "Arithmetic mean of tumor Dice over tumor-positive patients.", "formula": "Sum of eligible patient tumor Dice / eligible patient count", "interpretation": "The primary external tumor score is 63.86% on 30 patients. Each patient has equal weight, including small-tumor and failed cases."},
+    {"name": "Lesion sensitivity", "unit": "% detected", "definition": "Fraction of reference components matched to a prediction.", "formula": "Matched reference lesions / all reference lesions", "interpretation": "V2 matches 62/78 external lesions. Matching is one-to-one with IoU at least 0.1. This does not imply precise contours."},
+    {"name": "Lesion precision", "unit": "% correct matches", "definition": "Fraction of predicted components matched to a reference component.", "formula": "Matched predictions / all predicted components", "interpretation": "External V2 precision is 43.66%. A prediction can still be a false positive even when sensitivity is high."},
+    {"name": "Lesion F1", "unit": "%", "definition": "Harmonic mean of lesion precision and sensitivity.", "formula": "2 × matched lesions / (predicted lesions + reference lesions)", "interpretation": "External V2 F1 is 56.36%. It balances missed lesions and extra detections under this project's matching convention."},
+    {"name": "False positives per patient", "unit": "components / patient", "definition": "Unmatched predicted tumor components divided by all evaluated patients.", "formula": "Total unmatched predicted components / patient count", "interpretation": "V2 produced 80 false-positive components over 30 external patients, or 2.67 per patient. Lower is better at comparable sensitivity."},
+    {"name": "Small-lesion detection", "unit": "matched / total", "definition": "Sensitivity among reference components whose maximum bounding-box extent is less than 10 mm.", "formula": "Matched sub-10-mm reference lesions / all sub-10-mm reference lesions", "interpretation": "V2 detects 13/21 external small lesions (61.90%), versus 9/21 for V1. Eight remain missed. Exactly 10 mm belongs to the 10-30 mm group."},
+    {"name": "95% bootstrap interval", "unit": "score range", "definition": "A patient-resampling estimate of uncertainty for a cohort summary.", "formula": "2.5th and 97.5th percentiles of 1000 fixed-seed bootstrap summaries", "interpretation": "V2 mean tumor Dice has interval 54.84%-72.81%. This is not a confidence range for a particular patient's prediction."},
+    {"name": "Voxel / seed thresholds", "unit": "probability cutoffs", "definition": "0.50 selects candidate tumor voxels; a whole component must contain a peak probability of at least 0.90.", "formula": "Voxel >= 0.50, component peak >= 0.90; no minimum-size deletion", "interpretation": "These settings were chosen on development data and frozen before external scoring. They are not calibrated probabilities that a lesion is malignant."}
+  ],
+  "quick_start": ["Open Scan workspace and load an included real CT.", "Check the Saved Kaggle prediction label; this is a precomputed result.", "Inspect all three planes and compare Prediction with Expert reference.", "Open Measurements and read the component table and definitions.", "For a new local result, choose Run segmentation and wait for completion.", "Use Evaluation for cohort-level quality and Downloads for files."],
+  "troubleshooting": [
+    {"problem": "A scan takes time to load", "answer": "Compressed CTs and full 3D masks must be decoded. Wait for the loading indicator. The second included CT has 141 slices and is larger than the 61-slice first CT."},
+    {"problem": "Inference is still running", "answer": "CPU inference can take several minutes. The first CT took 159 seconds with two CPU threads during verification. Elapsed time is real; no invented completion percentage or remaining-time promise is shown."},
+    {"problem": "CUDA is unavailable", "answer": "Use Auto or CPU. CUDA requires a compatible NVIDIA driver and a CUDA-enabled PyTorch installation; CPU-only PyTorch cannot use the laptop GPU."},
+    {"problem": "The CT or label is rejected", "answer": "Use a valid orthogonal 3D .nii/.nii.gz CT with mm spatial units. Labels must share the CT geometry and contain only 0, 1 and 2. Oblique/sheared CTs require proper resampling."},
+    {"problem": "No predicted tumor component", "answer": "The model may have missed a tumor. An empty prediction does not establish that the patient has no disease. Compare with a reference when available."},
+    {"problem": "The server restarted", "answer": "Reload the scan. Browser case handles are in-memory and expire after restart or when older cases are evicted. Previously written uploads and predictions remain in runs/web."},
+    {"problem": "Reference view is unavailable", "answer": "The two included public examples have expert references. Uploaded optional segmentations are treated as imported segmentations, not automatically as independent expert ground truth."}
+  ],
+  "privacy": "The website binds to 127.0.0.1. CT uploads and predictions stay on this laptop under runs/web. It uses no external analytics, cloud inference, remote fonts or external scripts. Do not expose this research server publicly without a separate deployment and access-control design.",
+  "limitations": "A 30-patient single-institution colorectal-metastasis cohort is not the full 197-patient collection, multicentre validation, HCC evaluation or healthy-negative specificity assessment. Outputs are for research and require expert interpretation."
+}

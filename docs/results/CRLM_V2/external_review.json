@@ -1,0 +1,62 @@
+{
+  "v1_control": {
+    "n_cases": 30,
+    "n_tumor_positive": 30,
+    "liver_positive_case_dice": {
+      "n": 30,
+      "mean": 0.9421146865908104,
+      "median": 0.9486642631229908,
+      "bootstrap95": [
+        0.9325043439064103,
+        0.9498534358067149
+      ]
+    },
+    "liver_global": {
+      "dice": 0.9516888057622261,
+      "precision": 0.9162598138292296,
+      "recall": 0.989967864786849
+    },
+    "tumor_positive_case_dice": {
+      "n": 30,
+      "mean": 0.5573311776120703,
+      "median": 0.6469688121164281,
+      "bootstrap95": [
+        0.45694769019064835,
+        0.6567661329747222
+      ]
+    },
+    "tumor_global": {
+      "dice": 0.8134736477438175,
+      "precision": 0.7932588583055011,
+      "recall": 0.8347456543020693
+    },
+    "lesion_sensitivity": 0.6410256410256411,
+    "lesion_precision": 0.2958579881656805,
+    "lesion_f1": 0.4048582995951417,
+    "false_positive_lesions_per_patient": 3.966666666666667,
+    "size_strata": {
+      "lt10mm": {
+        "total": 21,
+        "detected": 9,
+        "sensitivity": 0.42857142857142855
+      },
+      "10to30mm": {
+        "total": 41,
+        "detected": 26,
+        "sensitivity": 0.6341463414634146
+      },
+      "gt30mm": {
+        "total": 16,
+        "detected": 15,
+        "sensitivity": 0.9375
+      }
+    },
+    "conventions": {
+      "lesion_connectivity": 26,
+      "matching": "one-to-one IoU >= 0.1",
+      "size": "max axis-aligned bbox extent in mm",
+      "negative_tumor_cases": "excluded from primary tumor Dice, included in FP counts",
+      "surface": "max(directed 95th percentiles); pooled voxel surface ASSD; undefined for empty masks"
+    }
+  }
+}

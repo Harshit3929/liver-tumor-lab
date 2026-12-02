@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "liver-tumor-lab"
+version = "0.1.0"
+description = "Reproducible 2.5D liver and tumor segmentation with a Kaggle training workflow"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<3", "scipy>=1.10,<2", "nibabel>=5.2,<6", "torch>=2.3,<3", "Pillow>=10", "tqdm>=4.65"]
+
+[project.optional-dependencies]
+app = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1", "python-multipart>=0.0.20,<1", "reportlab>=4"]
+pretrained = ["torchvision>=0.18,<1"]
+dev = ["pytest>=8", "httpx>=0.27,<1"]
+roi = ["matplotlib>=3.7,<4"]
+external = ["matplotlib>=3.7,<4", "pydicom>=3.0,<4", "highdicom==0.29.0", "idc-index==0.13.5", "pylibjpeg>=2,<3", "pylibjpeg-libjpeg>=2,<3", "pylibjpeg-openjpeg>=2,<3"]
+
+[project.scripts]
+liver-tumor = "liver_tumor.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["liver_tumor*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
